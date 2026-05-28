@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asep's Adventure Island</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div id="splashScreen" class="screen active">
+        <div class="splash-content">
+            <div class="splash-logo">⚔️ 🌴 🦖</div>
+            <div class="splash-title">ASEP'S ADVENTURE ISLAND</div>
+            <div class="splash-text">
+                <p>Di sebuah pulau misterius yang tersembunyi di ujung samudra, seorang petualang pemberani bernama Asep memulai perjalanan epik untuk menemukan harta legenda yang tersembunyi.</p>
+                <p style="margin-top: 20px;">Namun pulau ini bukan tempat biasa…<br>Dinosaurus ganas, jebakan berbahaya, dan monster purba telah menunggu di setiap langkahnya.</p>
+                <p style="margin-top: 20px;">Lompatilah rintangan, kalahkan musuh, dan jadilah pahlawan petualangan terbesar di Asep's Adventure Island!</p>
+            </div>
+            <div class="splash-hint">✨ Tekan tombol atau sentuh layar untuk melanjutkan... ✨</div>
+        </div>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="mainMenu" class="screen">
+        <div class="menu-bg-overlay"></div>
+        <div class="menu-container">
+            <div class="menu-logo">🌴 ⚔️ 🌴</div>
+            <div class="menu-title">ASEP'S<br>ADVENTURE ISLAND</div>
+            <div class="menu-subtitle">~ Petualangan Epik di Pulau Dinosaurus ~</div>
+            <div class="menu-buttons">
+                <button class="menu-btn btn-play" onclick="startGame()">▶ MULAI PETUALANGAN</button>
+                <button class="menu-btn btn-opt" onclick="showOptions()">⚙ OPSI</button>
+                <button class="menu-btn btn-exit" onclick="exitGame()">✕ KELUAR</button>
+            </div>
+            <div class="menu-footer">
+                <div class="menu-footer-title">🎮 Kontrol Permainan</div>
+                <div class="menu-controls">
+                    <span>⬅ A / ← Kiri</span>
+                    <span>➡ D / → Kanan</span>
+                    <span>⬆ SPACE Lompat</span>
+                    <span>⚡ SHIFT Lari</span>
+                    <span>⚔ F Serang</span>
+                    <span>⏸ ESC Jeda</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OPTIONS MENU -->
+    <div id="optionsMenu" class="screen">
+        <div class="menu-container">
+            <div class="menu-title">⚙ OPSI</div>
+            <div class="options-content">
+                <div class="option-item">
+                    <label>🎵 Volume Musik:</label>
+                    <input type="range" id="musicVolume" min="0" max="100" value="70" class="slider">
+                    <span id="musicVolumeLabel">70%</span>
+                </div>
+                <div class="option-item">
+                    <label>🔊 Volume Efek Suara:</label>
+                    <input type="range" id="sfxVolume" min="0" max="100" value="70" class="slider">
+                    <span id="sfxVolumeLabel">70%</span>
+                </div>
+                <div class="option-item">
+                    <label>
+                        <input type="checkbox" id="muteToggle"> 🔇 Senyapkan Semua
+                    </label>
+                </div>
+                <div class="option-item">
+                    <label>🖥 Ukuran Layar:</label>
+                    <button id="fullscreenBtn" class="menu-btn" style="width: 100%;">⛶ Layar Penuh</button>
+                </div>
+            </div>
+            <div class="menu-buttons" style="margin-top: 40px;">
+                <button class="menu-btn" onclick="backToMenu()">↩ KEMBALI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" class="screen">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- HUD -->
+        <div id="hud" class="hud">
+            <div class="hud-item">
+                <span class="hud-label">NYAWA:</span>
+                <span id="healthDisplay" class="hud-value">❤️ ❤️ ❤️</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">BINTANG:</span>
+                <span id="starDisplay" class="hud-value">⭐ 0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">LEVEL:</span>
+                <span id="levelDisplay" class="hud-value">1/5</span>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobileControls" class="mobile-controls">
+            <div class="mobile-left">
+                <button class="mob-btn mob-left" id="btnLeft">◀</button>
+                <button class="mob-btn mob-right" id="btnRight">▶</button>
+            </div>
+            <div class="mobile-right">
+                <button class="mob-btn mob-jump" id="btnJump">▲</button>
+                <button class="mob-btn mob-run" id="btnRun">⚡</button>
+                <button class="mob-btn mob-attack" id="btnAttack">⚔</button>
+            </div>
+        </div>
+
+        <!-- PAUSE MENU -->
+        <div id="pauseMenu" class="pause-overlay hidden">
+            <div class="pause-box">
+                <div class="pause-title">⏸ DIJEDA</div>
+                <button class="menu-btn" onclick="resumeGame()">▶ LANJUTKAN</button>
+                <button class="menu-btn" onclick="goToMenu()">🏠 MENU UTAMA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameOverScreen" class="screen">
+        <div class="gameover-container">
+            <div class="gameover-skull">💀</div>
+            <div class="gameover-title">GAME OVER</div>
+            <div class="gameover-content">
+                <div class="gameover-text">Perjalananmu berakhir, petualang…</div>
+                <div class="gameover-stats">
+                    <div class="stat-row">
+                        <span>⭐ Bintang Dikumpulkan:</span>
+                        <span id="finalStars">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🗺 Level Tercapai:</span>
+                        <span id="finalLevel">1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="retryGame()">↩ COBA LAGI</button>
+                <button class="menu-btn" onclick="goToMenu()">🏠 MENU UTAMA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEVEL COMPLETE SCREEN -->
+    <div id="levelCompleteScreen" class="screen">
+        <div class="levelcomplete-container">
+            <div class="levelcomplete-title">🏆 LEVEL SELESAI!</div>
+            <div class="levelcomplete-content">
+                <div class="levelcomplete-character-wrap">
+                    <img id="levelCompleteCharImg" src="Assets/Karakter/Diam.png" alt="Karakter" class="levelcomplete-character-img" />
+                </div>
+                <div class="levelcomplete-text">Luar biasa, petualang! Perjalananmu belum berakhir…</div>
+                <div class="levelcomplete-description">
+                    <p>Pulau ini masih menyimpan banyak rahasia yang belum terungkap.
+                    Makhluk yang lebih kuat dan wilayah yang lebih berbahaya telah menunggumu di depan.</p>
+                    <p>Beristirahatlah sejenak, petualang…
+                    Karena petualangan berikutnya akan segera dimulai!</p>
+                </div>
+                <div class="levelcomplete-stats">
+                    <div class="stat-row">
+                        <span>⭐ Bintang Dikumpulkan:</span>
+                        <span id="levelStars">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>🗺 Level:</span>
+                        <span id="levelNumber">1/5</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button class="menu-btn btn-play" onclick="nextLevel()">▶ LEVEL BERIKUTNYA</button>
+                <button class="menu-btn" onclick="goToMenu()">🏠 MENU UTAMA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO ELEMENTS -->
+    <audio id="menuMusic" preload="auto">
+        <source src="Assets/Sound/Sound_main_menu.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gameMusic" preload="auto" loop>
+        <source src="Assets/Sound/Sound-Latar-digame.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="jumpSound" preload="auto">
+        <source src="Assets/Sound/Karakter_melompat.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="attackSound" preload="auto">
+        <source src="Assets/Sound/karakter_menyerang.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="throwSound" preload="auto">
+        <source src="Assets/Sound/Karakter_lempar_batu.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hurtSound" preload="auto">
+        <source src="Assets/Sound/Enemy_hit.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="enemyDieSound" preload="auto">
+        <source src="Assets/Sound/Enemy_mati.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="playerDieSound" preload="auto">
+        <source src="Assets/Sound/Karakter_mati.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="checkpointSound" preload="auto">
+        <source src="Assets/Sound/Checkpoint_sound.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="starSound" preload="auto">
+        <source src="Assets/Sound/Sound_point_bintang.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="victorySound" preload="auto">
+        <source src="Assets/Sound/Sound_saat_game_selesai.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clickSound" preload="auto">
+        <source src="Assets/Sound/KlikButton.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

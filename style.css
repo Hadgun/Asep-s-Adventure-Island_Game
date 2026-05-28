@@ -1,0 +1,728 @@
+/* ============================================
+   ASEP'S ADVENTURE ISLAND - STYLE
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #0a0a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ============ SCREEN SYSTEM ============ */
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* ============ SPLASH SCREEN ============ */
+
+#splashScreen {
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 20% 80%, rgba(0,180,80,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,180,0,0.18) 0%, transparent 55%),
+        linear-gradient(160deg, #0d2b10 0%, #0a1f1a 40%, #051020 100%);
+    overflow: hidden;
+}
+
+#splashScreen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 15% 25%, rgba(255,215,0,0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(0,255,120,0.06) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+/* Animated stars */
+#splashScreen::after {
+    content: '🌿🌿🦕🌿🌿';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    opacity: 0.15;
+    letter-spacing: 1rem;
+    pointer-events: none;
+}
+
+.splash-logo {
+    font-size: clamp(2rem, 8vw, 4rem);
+    margin-bottom: 20px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.splash-content {
+    text-align: center;
+    color: #fff;
+    padding: clamp(20px, 5vw, 50px);
+    max-width: min(820px, 95vw);
+    max-height: 95dvh;
+    overflow-y: auto;
+    animation: fadeInUp 0.8s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.splash-title {
+    font-size: clamp(1.4rem, 4.5vw, 3em);
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 30px rgba(255,215,0,0.5), 3px 3px 8px rgba(0,0,0,0.9);
+    margin-bottom: 30px;
+    font-family: 'Arial Black', 'Impact', sans-serif;
+    letter-spacing: clamp(1px, 0.5vw, 4px);
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.splash-text {
+    font-size: clamp(0.85rem, 2.5vw, 1.15em);
+    line-height: 1.9;
+    color: #d0ead0;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.9);
+    margin-bottom: 40px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(0,200,80,0.2);
+    border-radius: 12px;
+    padding: clamp(12px, 3vw, 24px);
+}
+
+.splash-hint {
+    font-size: clamp(0.75rem, 2vw, 0.95em);
+    color: #ffd700;
+    animation: pulse 1.4s ease-in-out infinite;
+    margin-top: 30px;
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+/* ============ MAIN MENU ============ */
+
+#mainMenu {
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 30% 70%, rgba(255,107,53,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 30%, rgba(255,215,0,0.10) 0%, transparent 50%),
+        linear-gradient(135deg, #0b1e3f 0%, #0f1830 50%, #0d1220 100%);
+    overflow: hidden;
+}
+
+.menu-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 20% 15%, rgba(255,215,0,0.35) 0, transparent 0),
+        radial-gradient(1px 1px at 75% 35%, rgba(255,255,255,0.25) 0, transparent 0),
+        radial-gradient(1px 1px at 50% 60%, rgba(255,215,0,0.2) 0, transparent 0),
+        radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,0.2) 0, transparent 0),
+        radial-gradient(1px 1px at 10% 85%, rgba(255,215,0,0.15) 0, transparent 0);
+    pointer-events: none;
+}
+
+.menu-container {
+    text-align: center;
+    padding: clamp(20px, 5vw, 50px);
+    max-width: min(620px, 95vw);
+    max-height: 95dvh;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.5s ease;
+}
+
+.menu-logo {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    margin-bottom: 10px;
+    letter-spacing: 0.5rem;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+.menu-title {
+    font-size: clamp(1.6rem, 5.5vw, 3.4em);
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow:
+        0 0 20px rgba(255,215,0,0.5),
+        0 0 40px rgba(255,150,0,0.3),
+        3px 3px 8px rgba(0,0,0,0.9);
+    margin-bottom: 8px;
+    font-family: 'Arial Black', 'Impact', sans-serif;
+    letter-spacing: clamp(1px, 0.5vw, 3px);
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.menu-subtitle {
+    font-size: clamp(0.65rem, 1.8vw, 0.9em);
+    color: #aad0ff;
+    margin-bottom: clamp(20px, 4vw, 40px);
+    opacity: 0.8;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 2vw, 16px);
+    margin-bottom: clamp(20px, 4vw, 40px);
+}
+
+.menu-btn {
+    padding: clamp(12px, 2.5vw, 16px) clamp(20px, 4vw, 35px);
+    font-size: clamp(0.85rem, 2.2vw, 1.15em);
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s ease;
+}
+
+.menu-btn:hover::after { left: 150%; }
+
+.menu-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.65);
+    background: linear-gradient(135deg, #ff7a4e 0%, #ffaa33 100%);
+}
+
+.menu-btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 10px rgba(255, 107, 53, 0.4);
+}
+
+.btn-play {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 4px 20px rgba(34,197,94,0.4);
+    font-size: clamp(0.95rem, 2.5vw, 1.25em);
+}
+.btn-play:hover {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    box-shadow: 0 8px 25px rgba(34,197,94,0.6);
+}
+
+.btn-exit {
+    background: linear-gradient(135deg, #555 0%, #333 100%);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.btn-exit:hover {
+    background: linear-gradient(135deg, #777 0%, #555 100%);
+}
+
+.menu-footer {
+    text-align: center;
+    color: #e0e0e0;
+    margin-top: clamp(15px, 3vw, 30px);
+    padding-top: clamp(15px, 2.5vw, 20px);
+    border-top: 2px solid rgba(255,107,53,0.5);
+}
+
+.menu-footer-title {
+    font-size: clamp(0.75rem, 2vw, 1em);
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 12px;
+}
+
+.menu-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: clamp(0.7rem, 1.8vw, 0.9em);
+}
+
+.menu-controls span {
+    padding: clamp(5px, 1.5vw, 8px);
+    background-color: rgba(255, 107, 53, 0.12);
+    border: 1px solid rgba(255,107,53,0.4);
+    border-radius: 6px;
+}
+
+/* ============ OPTIONS MENU ============ */
+
+#optionsMenu {
+    background:
+        linear-gradient(135deg, #0b1e3f 0%, #0f1830 100%);
+    justify-content: center;
+    align-items: center;
+}
+
+.options-content {
+    color: #e0e0e0;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.option-item {
+    margin-bottom: 16px;
+    padding: clamp(12px, 2.5vw, 18px);
+    background-color: rgba(255, 107, 53, 0.08);
+    border: 1px solid rgba(255,107,53,0.35);
+    border-radius: 8px;
+}
+
+.option-item label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ffd700;
+    font-size: clamp(0.8rem, 2vw, 1em);
+}
+
+.slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: rgba(255,107,53,0.3);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    margin-bottom: 6px;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffd700;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255,215,0,0.5);
+}
+
+.slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffd700;
+    cursor: pointer;
+    border: none;
+}
+
+#muteToggle {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    margin-right: 8px;
+    accent-color: #ffd700;
+}
+
+/* ============ GAME SCREEN ============ */
+
+#gameScreen {
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    padding: 0;
+    position: relative;
+}
+
+#gameCanvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    image-rendering: optimizeSpeed;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    /* No border on mobile for max canvas area */
+}
+
+@media (min-width: 769px) {
+    #gameCanvas {
+        border: 3px solid rgba(255,107,53,0.7);
+        box-shadow: 0 0 30px rgba(255,107,53,0.3);
+        border-radius: 4px;
+    }
+    #gameScreen { padding: 10px; }
+}
+
+/* ============ HUD ============ */
+
+.hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: clamp(8px, 2vw, 20px);
+    font-size: clamp(0.7rem, 2vw, 1.1em);
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+    z-index: 100;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 24px);
+    pointer-events: none;
+}
+
+.hud-item {
+    background-color: rgba(0,0,0,0.65);
+    padding: clamp(5px, 1.5vw, 10px) clamp(8px, 2vw, 14px);
+    border: 2px solid rgba(255,107,53,0.7);
+    border-radius: 6px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+}
+
+.hud-label { color: #ff8c57; font-size: 0.85em; }
+.hud-value { color: #ffd700; }
+
+/* ============ MOBILE CONTROLS ============ */
+
+.mobile-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: none;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 10px 16px 16px;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.mobile-left, .mobile-right {
+    display: flex;
+    gap: 10px;
+    pointer-events: all;
+}
+
+.mob-btn {
+    width: clamp(56px, 13vw, 72px);
+    height: clamp(56px, 13vw, 72px);
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.5);
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    backdrop-filter: blur(4px);
+}
+
+.mob-btn:active, .mob-btn.pressed {
+    background: rgba(255,107,53,0.6);
+    transform: scale(0.92);
+    border-color: #ff6b35;
+}
+
+.mob-jump {
+    background: rgba(34,197,94,0.4);
+    border-color: rgba(34,197,94,0.7);
+    width: clamp(64px, 15vw, 80px);
+    height: clamp(64px, 15vw, 80px);
+}
+
+.mob-attack {
+    background: rgba(220,50,50,0.4);
+    border-color: rgba(220,50,50,0.7);
+}
+
+.mob-run {
+    background: rgba(255,200,0,0.35);
+    border-color: rgba(255,200,0,0.6);
+}
+
+/* Show mobile controls on touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .mobile-controls { display: flex; }
+    #gameScreen { padding-bottom: 0; }
+}
+
+/* ============ PAUSE MENU ============ */
+
+.pause-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.72);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.pause-overlay.hidden { display: none; }
+
+.pause-box {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+    padding: clamp(24px, 5vw, 48px);
+    border-radius: 14px;
+    text-align: center;
+    border: 3px solid #ff6b35;
+    box-shadow: 0 0 40px rgba(255,107,53,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: min(300px, 80vw);
+}
+
+.pause-title {
+    font-size: clamp(1.5rem, 5vw, 2.5em);
+    font-weight: 900;
+    color: #ffd700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+}
+
+/* ============ GAME OVER SCREEN ============ */
+
+#gameOverScreen {
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, #3d1010 0%, #250808 50%, #1a0505 100%);
+}
+
+.gameover-skull {
+    font-size: clamp(3rem, 10vw, 5rem);
+    animation: shake 0.5s ease-in-out 0.5s;
+    margin-bottom: 10px;
+}
+
+.gameover-container {
+    text-align: center;
+    padding: clamp(24px, 5vw, 50px);
+    max-width: min(600px, 95vw);
+    max-height: 95dvh;
+    overflow-y: auto;
+    animation: fadeInUp 0.6s ease;
+}
+
+.gameover-title {
+    font-size: clamp(2rem, 7vw, 3.5em);
+    font-weight: 900;
+    color: #ff4444;
+    text-shadow: 0 0 20px rgba(255,0,0,0.4), 3px 3px 8px rgba(0,0,0,0.9);
+    margin-bottom: clamp(16px, 3vw, 30px);
+    font-family: 'Arial Black', sans-serif;
+    letter-spacing: 3px;
+}
+
+.gameover-text {
+    font-size: clamp(1rem, 3vw, 1.4em);
+    color: #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.gameover-stats, .levelcomplete-stats {
+    background: rgba(255,107,53,0.08);
+    padding: clamp(12px, 3vw, 20px);
+    border: 2px solid rgba(255,107,53,0.4);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    color: #ffd700;
+    font-size: clamp(0.85rem, 2.2vw, 1.1em);
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,107,53,0.25);
+}
+
+.stat-row:last-child { border-bottom: none; }
+
+/* ============ LEVEL COMPLETE SCREEN ============ */
+
+#levelCompleteScreen {
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #1a3d10 0%, #0e2a08 50%, #071a05 100%);
+}
+
+.levelcomplete-container {
+    text-align: center;
+    padding: clamp(20px, 5vw, 44px);
+    max-width: min(700px, 95vw);
+    max-height: 95dvh;
+    overflow-y: auto;
+    animation: fadeInUp 0.6s ease;
+}
+
+.levelcomplete-title {
+    font-size: clamp(1.8rem, 6vw, 3.2em);
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 25px rgba(255,215,0,0.5), 3px 3px 8px rgba(0,0,0,0.9);
+    margin-bottom: clamp(16px, 3vw, 28px);
+    font-family: 'Arial Black', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* Character image box in level complete */
+.levelcomplete-character-wrap {
+    width: clamp(90px, 20vw, 130px);
+    height: clamp(90px, 20vw, 130px);
+    margin: 0 auto clamp(16px, 3vw, 24px);
+    border: 3px solid rgba(255,215,0,0.6);
+    border-radius: 12px;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255,215,0,0.25);
+}
+
+.levelcomplete-character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    /* crop white background if any */
+    mix-blend-mode: normal;
+}
+
+.levelcomplete-text {
+    font-size: clamp(1rem, 3vw, 1.4em);
+    font-weight: bold;
+    color: #c8f0c0;
+    margin-bottom: 16px;
+}
+
+.levelcomplete-description {
+    background: rgba(255,107,53,0.08);
+    padding: clamp(12px, 3vw, 20px);
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 10px;
+    color: #d0e8d0;
+    line-height: 1.7;
+    font-size: clamp(0.8rem, 2vw, 0.95em);
+    margin-bottom: clamp(16px, 3vw, 28px);
+    text-align: justify;
+}
+
+.levelcomplete-description p { margin-bottom: 12px; }
+.levelcomplete-description p:last-child { margin-bottom: 0; }
+
+/* ============ ANIMATIONS ============ */
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px) rotate(-5deg); }
+    75% { transform: translateX(8px) rotate(5deg); }
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.5; }
+}
+
+/* ============ RESPONSIVE FINE-TUNING ============ */
+
+/* Large desktop */
+@media (min-width: 1280px) {
+    .menu-container, .gameover-container, .levelcomplete-container {
+        max-width: 700px;
+    }
+}
+
+/* Landscape mobile */
+@media (max-height: 520px) and (orientation: landscape) {
+    .splash-title, .menu-title { font-size: 1.5rem; }
+    .splash-content, .menu-container { padding: 12px; }
+    .menu-logo, .splash-logo { display: none; }
+    .menu-subtitle { margin-bottom: 10px; }
+    .menu-buttons { gap: 8px; }
+    .menu-btn { padding: 9px 16px; font-size: 0.85rem; }
+    .menu-footer { display: none; }
+    .hud { font-size: 0.65rem; }
+    .hud-item { padding: 4px 7px; }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    .menu-controls { grid-template-columns: 1fr; gap: 5px; }
+    .mob-btn { width: 52px; height: 52px; font-size: 1.1rem; }
+    .mob-jump { width: 60px; height: 60px; }
+}
